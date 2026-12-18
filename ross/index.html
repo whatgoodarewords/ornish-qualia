@@ -37,9 +37,27 @@
 #retry{margin-top:15px;min-height:44px;border:0;border-radius:5px;background:#334c40;color:white;padding:0 18px}
 #retry:hover{background:#26392f}
 @media(max-height:420px){.opening header{visibility:hidden}}
+
+#layouts{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);top:0}
+#layouts button{min-width:84px;height:44px}
+.opening #layouts,.measured #layouts{display:none}
+@media(max-width:850px){
+  #layouts{position:static;transform:none}
+  header:has(#layouts:not([hidden])):not(.measured header) .title h1{font-size:21px}
+  header:has(#layouts:not([hidden])) .title span{display:none}
+  #layouts button{padding:0 10px;min-width:66px}
+}
+@media(max-width:620px){
+  body:not(.opening):not(.measured) header:has(#layouts:not([hidden])) .title{display:none}
+  #layouts{padding:3px}
+  #layouts button{padding:0 9px;min-width:61px;font-size:13px}
+  .sunselect select{max-width:112px}
+  #hint{white-space:normal;text-align:center}
+}
+@media(max-width:375px){.sunselect select{max-width:100px}.place select{max-width:140px;min-width:0}.bottom nav button{padding:0 8px}}
 </style></head><body class="opening">
 <main id="stage" aria-label="Interactive house model"><canvas id="view" tabindex="0" aria-label="3D view. WASD to move, Shift to sprint, drag or use the arrow and Page Up or Page Down keys to look, E to use, Space to jump and C to crouch."></canvas></main>
-<header><div class="title"><h1>19 Spring Road</h1><span>Furnished interiors · Ross, California</span></div><div class="toolbar"><label class="sunselect"><span class="sr">Time of day</span><select id="daytime" aria-label="Time of day"><option id="auto-time" value="auto">Auto</option><option value="day">Daylight</option><option value="late">Late afternoon</option><option value="night" selected>Night</option></select></label><label id="survey-layer" class="sunselect" hidden><span class="sr">Measured site view</span><select id="survey-view"></select></label><button id="details" aria-label="Model details and controls" title="Model details and controls">?</button></div></header>
+<header><div class="title"><h1>19 Spring Road</h1><span>Furnished interiors · Ross, California</span></div><nav id="layouts" aria-label="Furnishings" hidden><button id="office" aria-pressed="true">Office</button><button id="vibes" aria-pressed="false">Vibes</button></nav><div class="toolbar"><label class="sunselect"><span class="sr">Time of day</span><select id="daytime" aria-label="Time of day"><option id="auto-time" value="auto">Auto</option><option value="day">Daylight</option><option value="late">Late afternoon</option><option value="night" selected>Night</option></select></label><label id="survey-layer" class="sunselect" hidden><span class="sr">Measured site view</span><select id="survey-view"></select></label><button id="details" aria-label="Model details and controls" title="Model details and controls">?</button></div></header>
 <div class="bottom"><button id="roof-toggle" type="button" hidden>Hide roof</button><nav aria-label="Model navigation">
 <label class="place"><span class="sr">Go to a view</span><select id="places" aria-label="Go to a view"><option value="" hidden disabled>Go to a place</option><option value="overview">Property overview</option></select><span aria-hidden="true">⌄</span></label>
 <button id="walk" aria-pressed="false">Walk</button><button id="orbit" aria-pressed="true">Orbit</button>
@@ -50,8 +68,13 @@
 <div id="action-status" role="status"></div>
 <div id="stick" aria-label="Movement joystick"><div></div></div>
 <dialog id="info"><form method="dialog"><button class="close" aria-label="Close details">×</button></form>
-<h2>About this model</h2><p>Browser supported · WebGL 2</p><p>The furniture, art and room settings are a proposed design. The architecture and original built-ins follow the listing photographs. Aim at a seat, lamp, musical instrument or hi-fi and press E to use it. The roof shapes, cedar decks, pool, stone hearth and kitchen are reconstructed from those views. Interior dimensions, concealed connections, furniture clearances and garden grading are estimates. The distant hills use USGS elevation and USDA aerial color.</p>
-<p><span id="sun-time"></span> Pacific time in Ross. The walkthrough starts at night and switches to late afternoon on your first trip outside unless you choose a time. Auto advances one hour every 15 seconds. Daylight and late afternoon follow the seasonal sun angle. Selected accent lights match the daytime interior photos. At night, the living room fireplace and hall stove burn alongside the lamps and candles.</p><p id="survey-info"></p>
+<h2>About this model</h2>
+<section id="plan" hidden>
+<h3>AIPN headquarters</h3>
+<p>Eight desks upstairs. Four in the policy studio, two in the research room and one in each of the two private offices. Use the room menu to visit each one.</p>
+<p>The library table seats six. For a reception, put the papers away, move the two lounge chairs and side table beside the built-in bench and serve from the dining table. The desks stay upstairs.</p>
+<p>Choose Vibes to see the original furnishings in the same rooms.</p></section><p>Browser supported · WebGL 2</p><p>The furniture, art and room settings are a proposed design. The architecture and original built-ins follow the listing photographs. Aim at a seat, lamp, musical instrument or hi-fi and press E to use it. The roof shapes, cedar decks, pool, stone hearth and kitchen are reconstructed from those views. Interior dimensions, concealed connections, furniture clearances and garden grading are estimates. The distant hills use USGS elevation and USDA aerial color.</p>
+<p><span id="sun-time"></span> Pacific time in Ross. <span id="first-light">The walkthrough starts at night and switches to late afternoon on your first trip outside unless you choose a time.</span> Auto advances one hour every 15 seconds. Daylight and late afternoon follow the seasonal sun angle. Selected accent lights match the daytime interior photos. At night, the living room fireplace and hall stove burn alongside the lamps and candles.</p><p id="survey-info"></p>
 <h3>Moving through the house</h3><p>Choose a room to start there. In Walk, use W A S D to move and drag to look. Hold Shift while moving to sprint. Aim the center dot at an object in reach. Press E or tap the action that appears. Press Space to jump and C to crouch or stand. Press E to get up from a seat. On touchscreens, use the thumb pad to move, swipe to look, and tap Jump or Crouch. The up and down arrows move, and the side arrows turn. Page Up and Page Down tilt your view so you can aim at a seat or switch with the keyboard.</p><p>In Orbit, drag to rotate and scroll or pinch to zoom. Walk returns to where you left off. Press O for the property orbit or R to reset the current view. Tap Hide roof to look into the rooms, and Show roof to bring it back.</p>
 <h3>References</h3><div class="sources"><a id="earth-view" target="_blank" rel="noreferrer">Compare in Google Earth ↗</a><a href="https://www.zillow.com/homedetails/19-Spring-Rd-Ross-CA-94957/19273409_zpid/" target="_blank" rel="noreferrer">Listing and photographs ↗</a><a href="https://www.arcgis.com/home/item.html?id=3139216621c64139a281f6b162047161" target="_blank" rel="noreferrer">2019 Marin building outlines ↗</a><a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noreferrer">USGS elevation data ↗</a><a href="https://ornish.org/cabin/" target="_blank" rel="noreferrer">Cabin walkthrough reference ↗</a></div><div class="download"><button id="save-model">Save 3D model</button> <span id="save-status" role="status"></span></div>
 </dialog>
@@ -75,7 +98,7 @@
   const root = document.documentElement;
   label.textContent = 'Checking browser support…';
   support.textContent = '';
-  const asset = {"url":"walkthrough-e50888968c710c24.js","bytes":10815294};
+  const asset = {"url":"walkthrough-5d5689c4d05f7321.js","bytes":10834683};
   let gl;
 
   function fail(message, detail) {
