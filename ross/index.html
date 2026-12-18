@@ -55,9 +55,18 @@
   #hint{white-space:normal;text-align:center}
 }
 @media(max-width:375px){.sunselect select{max-width:100px}.place select{max-width:140px;min-width:0}.bottom nav button{padding:0 8px}}
+
+#hosting{position:absolute;right:0;top:calc(100% + 8px);min-height:44px;padding:0 13px;pointer-events:auto;border:1px solid #4b4d3e40;border-radius:5px;background:#faf7edf5;font-size:14px;box-shadow:0 2px 12px #1b211a25}
+.opening #hosting,.measured #hosting,body:not(.walking) #hosting,.seated #posture,.seated #stick,.seated #aim{display:none}
+body.walking #use-action{top:auto;bottom:max(112px,calc(105px + env(safe-area-inset-bottom)))}
+
+@media(pointer:coarse) and (min-height:481px) and (max-width:480px){
+  body.walking:not(.seated) #use-action{bottom:max(210px,calc(110px + env(safe-area-inset-bottom)))}
+}
+body.walking.seated #stick{display:none}
 </style></head><body class="opening">
 <main id="stage" aria-label="Interactive house model"><canvas id="view" tabindex="0" aria-label="3D view. WASD to move, Shift to sprint, drag or use the arrow and Page Up or Page Down keys to look, E to use, Space to jump and C to crouch."></canvas></main>
-<header><div class="title"><h1>19 Spring Road</h1><span>Furnished interiors · Ross, California</span></div><nav id="layouts" aria-label="Furnishings" hidden><button id="office" aria-pressed="true">Office</button><button id="vibes" aria-pressed="false">Vibes</button></nav><div class="toolbar"><label class="sunselect"><span class="sr">Time of day</span><select id="daytime" aria-label="Time of day"><option id="auto-time" value="auto">Auto</option><option value="day">Daylight</option><option value="late">Late afternoon</option><option value="night" selected>Night</option></select></label><label id="survey-layer" class="sunselect" hidden><span class="sr">Measured site view</span><select id="survey-view"></select></label><button id="details" aria-label="Model details and controls" title="Model details and controls">?</button></div></header>
+<header><div class="title"><h1>19 Spring Road</h1><span>Furnished interiors · Ross, California</span></div><nav id="layouts" aria-label="Furnishings" hidden><button id="office" aria-pressed="true">Office</button><button id="vibes" aria-pressed="false">Vibes</button></nav><div class="toolbar"><label class="sunselect"><span class="sr">Time of day</span><select id="daytime" aria-label="Time of day"><option id="auto-time" value="auto">Auto</option><option value="day">Daylight</option><option value="late">Late afternoon</option><option value="night" selected>Night</option></select></label><label id="survey-layer" class="sunselect" hidden><span class="sr">Measured site view</span><select id="survey-view"></select></label><button id="details" aria-label="Model details and controls" title="Model details and controls">?</button></div><button id="hosting" hidden>Party setup</button></header>
 <div class="bottom"><button id="roof-toggle" type="button" hidden>Hide roof</button><nav aria-label="Model navigation">
 <label class="place"><span class="sr">Go to a view</span><select id="places" aria-label="Go to a view"><option value="" hidden disabled>Go to a place</option><option value="overview">Property overview</option></select><span aria-hidden="true">⌄</span></label>
 <button id="walk" aria-pressed="false">Walk</button><button id="orbit" aria-pressed="true">Orbit</button>
@@ -72,7 +81,7 @@
 <section id="plan" hidden>
 <h3>AIPN headquarters</h3>
 <p>Eight desks upstairs. Four in the policy studio, two in the research room and one in each of the two private offices. Use the room menu to visit each one.</p>
-<p>The library table seats six. For a reception, put the papers away, move the two lounge chairs and side table beside the built-in bench and serve from the dining table. The desks stay upstairs.</p>
+<p>The library seats six for briefings. All eight can eat together in Lunch &amp; meetings. Use Party setup there or in the lounge to stack the dining chairs, set out food and clear space by the deck. Restore workday returns the furniture and desk screens.</p>
 <p>Choose Vibes to see the original furnishings in the same rooms.</p></section><p>Browser supported · WebGL 2</p><p>The furniture, art and room settings are a proposed design. The architecture and original built-ins follow the listing photographs. Aim at a seat, lamp, musical instrument or hi-fi and press E to use it. The roof shapes, cedar decks, pool, stone hearth and kitchen are reconstructed from those views. Interior dimensions, concealed connections, furniture clearances and garden grading are estimates. The distant hills use USGS elevation and USDA aerial color.</p>
 <p><span id="sun-time"></span> Pacific time in Ross. <span id="first-light">The walkthrough starts at night and switches to late afternoon on your first trip outside unless you choose a time.</span> Auto advances one hour every 15 seconds. Daylight and late afternoon follow the seasonal sun angle. Selected accent lights match the daytime interior photos. At night, the living room fireplace and hall stove burn alongside the lamps and candles.</p><p id="survey-info"></p>
 <h3>Moving through the house</h3><p>Choose a room to start there. In Walk, use W A S D to move and drag to look. Hold Shift while moving to sprint. Aim the center dot at an object in reach. Press E or tap the action that appears. Press Space to jump and C to crouch or stand. Press E to get up from a seat. On touchscreens, use the thumb pad to move, swipe to look, and tap Jump or Crouch. The up and down arrows move, and the side arrows turn. Page Up and Page Down tilt your view so you can aim at a seat or switch with the keyboard.</p><p>In Orbit, drag to rotate and scroll or pinch to zoom. Walk returns to where you left off. Press O for the property orbit or R to reset the current view. Tap Hide roof to look into the rooms, and Show roof to bring it back.</p>
@@ -98,7 +107,7 @@
   const root = document.documentElement;
   label.textContent = 'Checking browser support…';
   support.textContent = '';
-  const asset = {"url":"walkthrough-5d5689c4d05f7321.js","bytes":10834683};
+  const asset = {"url":"walkthrough-c7a146d20dd78e8e.js","bytes":10899920};
   let gl;
 
   function fail(message, detail) {
